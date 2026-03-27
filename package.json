@@ -1,0 +1,101 @@
+{
+  "name": "gomponents-vscode",
+  "displayName": "Gomponents",
+  "description": "Quality of life tooling for Gomponents — Wrap with and Remove component refactorings for Go.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:go"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gomponents-vscode.wrapWithComponent",
+        "title": "Gomponents: Wrap with Component..."
+      },
+      {
+        "command": "gomponents-vscode.removeComponent",
+        "title": "Gomponents: Remove Component"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gomponents-vscode.wrapWithComponent",
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w",
+        "when": "editorTextFocus && editorLangId == 'go'"
+      },
+      {
+        "command": "gomponents-vscode.removeComponent",
+        "key": "ctrl+shift+delete",
+        "mac": "cmd+shift+delete",
+        "when": "editorTextFocus && editorLangId == 'go'"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "gomponents.submenu",
+          "group": "1_modification",
+          "when": "editorLangId == 'go'"
+        }
+      ],
+      "gomponents.submenu": [
+        {
+          "command": "gomponents-vscode.wrapWithComponent"
+        },
+        {
+          "command": "gomponents-vscode.removeComponent"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "gomponents.submenu",
+        "label": "Gomponents"
+      }
+    ],
+    "configuration": {
+      "title": "Gomponents",
+      "properties": {
+        "gomponents.packagePrefix": {
+          "type": "string",
+          "default": "",
+          "description": "Package prefix for gomponents HTML elements. Leave empty for dot-style imports (e.g., Div). Set to 'html' for qualified imports (e.g., html.Div)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.110.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "esbuild": "^0.27.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
